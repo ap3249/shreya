@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>⚠️ WARNING: SHREYA.EXE DETECTED ⚠️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background-color: #ffeef2;
+        color: #ff4d6d;
+        font-family: "Courier New", monospace;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        overflow: hidden;
+      }
+      #console {
+        width: 90%;
+        max-width: 600px;
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+      }
+      .gif-container img {
+        width: 160px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+      }
+      .btns {
+        margin-top: 40px;
+        display: none;
+        position: relative;
+        width: 100%;
+        height: 100px;
+        text-align: center;
+      }
+      button {
+        padding: 12px 35px;
+        font-size: 1.2rem;
+        border: 2px solid #ff4d6d;
+        background: white;
+        color: #ff4d6d;
+        cursor: pointer;
+        font-weight: bold;
+        border-radius: 50px;
+        transition: 0.3s;
+      }
+      #yesBtn {
+        z-index: 10;
+      }
+      #yesBtn:hover {
+        background: #ff4d6d;
+        color: white;
+        transform: scale(1.1);
+      }
+      #noBtn {
+        position: absolute;
+        background: #eee;
+        color: #888;
+        border: 1px solid #ccc;
+        z-index: 5;
+      }
+
+      #finalScene {
+        display: none;
+        text-align: center;
+      }
+      .gif-slideshow {
+        width: 280px;
+        height: 280px;
+        border-radius: 20px;
+        object-fit: cover;
+        margin-bottom: 20px;
+        border: 6px solid white;
+        box-shadow: 0 0 25px rgba(255, 77, 109, 0.3);
+      }
+      .cursor {
+        animation: blink 1s infinite;
+        border-left: 10px solid #ff4d6d;
+        margin-left: 5px;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="gif-container" id="initialGif">
+      <img src="hello-kiyty-cute.webp" alt="Welcome" />
+    </div>
+
+    <div id="console">
+      <p id="line1"></p>
+      <p id="line2"></p>
+      <p id="line3"></p>
+      <p
+        id="line4"
+        style="
+          font-weight: bold;
+          margin-top: 10px;
+          font-size: 1.2rem;
+          color: #d00000;
+        "
+      ></p>
+    </div>
+
+    <div class="btns" id="btnContainer">
+      <button id="yesBtn" onclick="celebrate()">YES! 💖</button>
+      <button id="noBtn" onmouseover="runAway()">NO 🥺</button>
+    </div>
+
+    <div id="finalScene">
+      <img id="slideshow" class="gif-slideshow" src="" alt="Happy Gifs" />
+      <h1 id="successText">
+        SHREYA HACKED!<br />No more fights, only McD dates! ❤️✨
+      </h1>
+    </div>
+
+    <script>
+      const happyGifs = [
+        "WhatsApp Video 2026-03-16 at 4.56.45 PM.gif",
+        "dog-dance-husky-dance.gif",
+        "doge.webp",
+        "gagged-mouth-open.gif",
+        "hello-kiyty-cute.webp",
+      ];
+
+      const lines = [
+        "> [SYSTEM] Searching for: Shreya...",
+        "> [FOUND] Hobby: Crochet Expert & McD Lover.",
+        "> [WARN] Detected: High frequency of fights with me.",
+        "> [PROPOSAL] Will you be my girlfriend, Shreya? <span class='cursor'></span>",
+      ];
+
+      async function startTyping() {
+        for (let i = 0; i < lines.length; i++) {
+          let p = document.getElementById(`line${i + 1}`);
+          for (let char of lines[i]) {
+            p.innerHTML += char;
+            await new Promise((r) => setTimeout(r, 45));
+          }
+        }
+        document.getElementById("btnContainer").style.display = "block";
+      }
+
+      function runAway() {
+        const btn = document.getElementById("noBtn");
+
+        const margin = 20;
+
+        // sirf vertical movement
+        const maxHeight = window.innerHeight - btn.offsetHeight - margin;
+
+        const y = Math.max(margin, Math.floor(Math.random() * maxHeight));
+
+        btn.style.top = y + "px";
+        btn.style.left = "60%"; // horizontal position fixed
+      }
+
+      let gifIndex = 0;
+      function changeGif() {
+        const img = document.getElementById("slideshow");
+        img.src = happyGifs[gifIndex];
+        gifIndex = (gifIndex + 1) % happyGifs.length;
+
+        // Logic for timing: First GIF 6s, others 2s
+        let nextTime = gifIndex === 1 ? 2000 : 2000;
+        // Note: Since setInterval is fixed, we use setTimeout for variable timing
+        if (gifIndex !== 0) setTimeout(changeGif, 2000);
+      }
+
+      function celebrate() {
+        document.getElementById("console").style.display = "none";
+        document.getElementById("btnContainer").style.display = "none";
+        document.getElementById("initialGif").style.display = "none";
+        document.getElementById("finalScene").style.display = "block";
+        document.body.style.backgroundColor = "#ffc2d1";
+
+        // Pehla GIF 6 seconds ke liye, phir loop
+        const img = document.getElementById("slideshow");
+        img.src = happyGifs[0];
+
+        setTimeout(() => {
+          gifIndex = 1;
+          changeGif();
+          setInterval(changeGif, 2000);
+        }, 6000);
+
+        // Confetti Blast
+        var end = Date.now() + 15 * 1000;
+        (function frame() {
+          confetti({
+            particleCount: 7,
+            angle: 60,
+            spread: 60,
+            origin: { x: 0 },
+            colors: ["#ff4d6d", "#ffffff"],
+          });
+          confetti({
+            particleCount: 7,
+            angle: 120,
+            spread: 60,
+            origin: { x: 1 },
+            colors: ["#ff4d6d", "#ffffff"],
+          });
+          if (Date.now() < end) requestAnimationFrame(frame);
+        })();
+      }
+
+      window.onload = startTyping;
+    </script>
+  </body>
+</html>
